@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamKit Pro — ชุดเครื่องมือสตรีมเมอร์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07070d;
+  --surface: #0f0f18;
+  --surface2: #17172280;
+  --surface3: #1e1e2e;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --accent: #7c5cfc;
+  --accent2: #a78bfa;
+  --accent3: #c4b5fd;
+  --green: #22c55e;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --cyan: #06b6d4;
+  --pink: #ec4899;
+  --text: #f1f5f9;
+  --text2: #8892a4;
+  --text3: #3d4659;
+  --r: 14px;
+  --rs: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Thai','Space Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* Animated background */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(124,92,252,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(6,182,212,0.05) 0%, transparent 60%);
+  pointer-events:none;z-index:0
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(124,92,252,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,92,252,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;z-index:0
+}
+
+/* ── HEADER ── */
+header{
+  padding:1rem 2rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;
+  background:rgba(7,7,13,0.85);
+  backdrop-filter:blur(20px);
+  z-index:200
+}
+.logo{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,#7c5cfc,#ec4899);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0
+}
+header h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.15rem;font-weight:800;letter-spacing:-0.03em
+}
+header h1 span{
+  background:linear-gradient(90deg,var(--accent2),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.live-dot{
+  display:flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:20px;
+  background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.2);
+  font-size:11px;font-weight:700;color:#fca5a5;letter-spacing:.06em
+}
+.live-dot::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--red);animation:blink 1.2s infinite
+}
+.version-tag{
+  font-size:10px;font-weight:700;letter-spacing:.08em;
+  color:var(--accent2);background:rgba(124,92,252,0.1);
+  border:1px solid rgba(124,92,252,0.2);border-radius:20px;padding:3px 8px
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ── TABS ── */
+.nav-tabs{
+  display:flex;gap:2px;
+  padding:.75rem 2rem 0;
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;position:relative;z-index:1
+}
+.nav-tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  padding:.55rem 1rem;
+  border:none;background:transparent;
+  color:var(--text2);font-family:inherit;font-size:.8rem;font-weight:600;
+  cursor:pointer;border-bottom:2px solid transparent;
+  white-space:nowrap;transition:all .2s;
+  display:flex;align-items:center;gap:5px;letter-spacing:.01em
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent3);border-bottom-color:var(--accent)}
+.tab-icon{font-size:13px}
+
+/* ── CONTENT ── */
+.content{padding:1.5rem 2rem;max-width:1140px;margin:0 auto;position:relative;z-index:1}
+.panel{display:none;animation:fadein .25s ease}
+.panel.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── SECTION LABEL ── */
+.sec{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.65rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:.75rem
+}
+
+/* ── CARDS ── */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:1.25rem 1.5rem;
+  margin-bottom:.875rem;
+  transition:border-color .2s
+}
+.card:hover{border-color:var(--border2)}
+.card h3{
+  font-size:.95rem;font-weight:700;
+  margin-bottom:.875rem;
+  display:flex;align-items:center;gap:8px
+}
+.ic{
+  width:26px;height:26px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;font-size:13px
+}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.875rem}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.875rem}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem}
+
+/* ── STAT CARDS ── */
+.stat{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:var(--rs);padding:.875rem 1rem;
+  display:flex;flex-direction:column;gap:3px
+}
+.stat-lbl{font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:1.65rem;font-weight:800;line-height:1.1}
+.stat-sub{font-size:12px;color:var(--text2)}
+.up{color:var(--green)}.down{color:var(--red)}.neu{color:var(--text3)}
+
+/* ── INPUTS ── */
+label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-weight:600;letter-spacing:.02em}
+input[type=text],input[type=number],select,textarea{
+  width:100%;background:var(--surface3);
+  border:1px solid var(--border2);border-radius:var(--rs);
+  color:var(--text);font-family:inherit;font-size:.875rem;
+  padding:.55rem .8rem;outline:none;transition:border-color .2s;margin-bottom:.875rem
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:90px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:.4rem 0;cursor:pointer}
+select option{background:#1e1e2e}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:.55rem 1.1rem;border:none;border-radius:var(--rs);
+  font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+  transition:all .15s;display:inline-flex;align-items:center;gap:5px;
+  letter-spacing:.01em;white-space:nowrap
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#6d4de8;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--surface3);color:var(--text)}
+.btn-danger{background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.2)}
+.btn-success{background:rgba(34,197,94,.12);color:#86efac;border:1px solid rgba(34,197,94,.2)}
+.btn-cyan{background:rgba(6,182,212,.12);color:#67e8f9;border:1px solid rgba(6,182,212,.2)}
+.btn-amber{background:rgba(245,158,11,.12);color:#fcd34d;border:1px solid rgba(245,158,11,.2)}
+.btn-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+
+/* ── CHECKLIST ── */
+.checklist{list-style:none}
+.checklist li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:.55rem 0;border-bottom:1px solid var(--border);
+  font-size:.875rem;cursor:pointer;transition:all .2s
+}
+.checklist li:last-child{border-bottom:none}
+.checklist li:hover{color:var(--text)}
+.checklist li.done{color:var(--text3);text-decoration:line-through}
+.chk{
+  width:17px;height:17px;border-radius:5px;
+  border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;transition:all .2s
+}
+.checklist li.done .chk{background:var(--accent);border-color:var(--accent)}
+.checklist li.done .chk::after{content:'✓';color:#fff;font-size:10px;font-weight:800}
+.cat{
+  margin-left:auto;padding:2px 7px;border-radius:20px;
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;flex-shrink:0
+}
+
+/* ── PROGRESS ── */
+.prog-bg{background:var(--surface3);border-radius:20px;height:5px;overflow:hidden;margin:.4rem 0}
+.prog{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:20px;transition:width .5s ease}
+.prog-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:3px}
+
+/* ── TIMER ── */
+.timer-num{
+  font-family:'Space Grotesk',monospace;
+  font-size:3.2rem;font-weight:800;text-align:center;
+  letter-spacing:-.02em;padding:1.25rem 0;
+  color:var(--accent3)
+}
+.timer-num.danger{color:var(--red);animation:pulse .6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* ── CALC RESULT ── */
+.cr{
+  background:rgba(124,92,252,.07);
+  border:1px solid rgba(124,92,252,.2);
+  border-radius:var(--rs);padding:.875rem 1rem;margin-bottom:.625rem
+}
+.cr .rn{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.75rem;font-weight:800;color:var(--accent3)
+}
+.cr .rl{font-size:12px;color:var(--text2);margin-bottom:2px}
+
+/* ── TABLE ── */
+.stbl{width:100%;border-collapse:collapse}
+.stbl tr{border-bottom:1px solid var(--border)}
+.stbl tr:last-child{border-bottom:none}
+.stbl td{padding:.55rem 0;font-size:.85rem;vertical-align:top}
+.stbl td:first-child{color:var(--text2);width:45%}
+.tag{
+  display:inline-block;padding:2px 7px;
+  background:var(--surface3);border:1px solid var(--border2);
+  border-radius:4px;font-size:11px;font-family:monospace;color:var(--cyan);margin:1px
+}
+
+/* ── TIP ── */
+.tip{
+  background:rgba(124,92,252,.05);
+  border-left:2px solid var(--accent);
+  border-radius:0 var(--rs) var(--rs) 0;
+  padding:.75rem 1rem;font-size:.85rem;color:var(--text2);margin-bottom:.625rem
+}
+.tip strong{color:var(--accent3)}
+
+/* ── ALERT ── */
+.alert{
+  background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18);
+  border-radius:var(--rs);padding:.75rem 1rem;font-size:.85rem;
+  color:#fcd34d;margin-bottom:.875rem;display:flex;gap:8px;align-items:flex-start
+}
+.alert-info{background:rgba(6,182,212,.07);border-color:rgba(6,182,212,.18);color:#67e8f9}
+.alert-success{background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.18);color:#86efac}
+
+/* ── OVERLAY ITEM ── */
+.ov-item{
+  display:flex;align-items:center;gap:10px;
+  padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.875rem
+}
+.ov-item:last-child{border-bottom:none}
+.ov-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ov-desc{color:var(--text2);font-size:12px;margin-top:1px}
+
+/* ── COMMANDS ── */
+.cmd-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.875rem
+}
+.cmd-item:last-child{border-bottom:none}
+.cmd-name{
+  font-family:monospace;font-size:.85rem;
+  color:var(--cyan);background:var(--surface3);
+  border:1px solid var(--border2);border-radius:5px;
+  padding:2px 8px;white-space:nowrap;flex-shrink:0
+}
+
+/* ── MIC METER ── */
+.mic-bar-wrap{
+  background:var(--surface3);border-radius:6px;
+  overflow:hidden;height:22px;position:relative;margin:.5rem 0
+}
+.mic-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--green),var(--amber),var(--red));
+  background-size:300% 100%;background-position:0% 0%;
+  transition:width .08s linear;border-radius:6px
+}
+.mic-label{
+  position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.6)
+}
+
+/* ── INCOME CALC ── */
+.income-box{
+  background:linear-gradient(135deg,rgba(124,92,252,.12),rgba(6,182,212,.08));
+  border:1px solid rgba(124,92,252,.25);border-radius:var(--rs);
+  padding:1rem 1.25rem;text-align:center
+}
+.income-box .big{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2.25rem;font-weight:800;color:var(--green)
+}
+.income-box .lbl{font-size:13px;color:var(--text2);margin-top:2px}
+
+/* ── TITLE GEN ── */
+.title-result{
+  background:var(--surface3);border:1px solid var(--border2);
+  border-radius:var(--rs);padding:.75rem 1rem;
+  font-size:.9rem;margin-bottom:.5rem;cursor:pointer;
+  transition:border-color .2s;position:relative
+}
+.title-result:hover{border-color:var(--accent)}
+.title-result .copy-hint{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-size:10px;color:var(--text3)
+}
+.title-copied{border-color:var(--green)!important}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  header{padding:.875rem 1rem}
+  .content{padding:1rem}
+  .nav-tabs{padding:.75rem 1rem 0}
+  .timer-num{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎮</div>
+  <h1>Stream<span>Kit</span></h1>
+  <span class="version-tag">PRO v2</span>
+  <div class="header-right">
+    <span class="live-dot">LIVE</span>
+  </div>
+</header>
+
+<nav class="nav-tabs" role="tablist">
+  <button class="tab-btn active" onclick="showTab('checklist',this)"><span class="tab-icon">✅</span>เช็กลิสต์</button>
+  <button class="tab-btn" onclick="showTab('timer',this)"><span class="tab-icon">⏱</span>จับเวลา</button>
+  <button class="tab-btn" onclick="showTab('bitrate',this)"><span class="tab-icon">📡</span>Bitrate</button>
+  <button class="tab-btn" onclick="showTab('overlay',this)"><span class="tab-icon">🖼</span>Overlay</button>
+  <button class="tab-btn" onclick="showTab('obs',this)"><span class="tab-icon">⚙</span>OBS</button>
+  <button class="tab-btn" onclick="showTab('commands',this)"><span class="tab-icon">💬</span>Commands</button>
+  <button class="tab-btn" onclick="showTab('mic',this)"><span class="tab-icon">🎙</span>เช็กไมค์</button>
+  <button class="tab-btn" onclick="showTab('income',this)"><span class="tab-icon">💰</span>รายได้</button>
+  <button class="tab-btn" onclick="showTab('title',this)"><span class="tab-icon">✏</span>ชื่อ Stream</button>
+  <button class="tab-btn" onclick="showTab('schedule',this)"><span class="tab-icon">📅</span>แผน</button>
+</nav>
+
+<div class="content">
+
+<!-- ═══ TAB 1: CHECKLIST ═══ -->
+<div id="panel-checklist" class="panel active">
+  <div class="g4" style="margin-bottom:1rem">
+    <div class="stat"><div class="stat-lbl">เสร็จแล้ว</div><div class="stat-val up" id="ck-done">0</div><div class="stat-sub">รายการ</div></div>
+    <div class="stat"><div class="stat-lbl">ยังเหลือ</div><div class="stat-val" style="color:var(--amber)" id="ck-left">0</div><div class="stat-sub">รายการ</div></div>
+    <div class="stat"><div class="stat-lbl">ความพร้อม</div><div class="stat-val" style="color:var(--accent3)" id="ck-pct">0%</div><div class="prog-bg" style="margin-top:6px;height:3px"><div class="prog" id="ck-bar" style="width:0%"></div></div></div>
+    <div class="stat" id="readiness-card"><div class="stat-lbl">สถานะ</div><div class="stat-val" id="ck-status" style="font-size:1.1rem">⏳ รอ</div><div class="stat-sub" id="ck-msg">กรอกรายการก่อน</div></div>
+  </div>
+
+  <div class="card">
+    <p class="sec">ก่อนสตรีม</p>
+    <ul class="checklist" id="cl-pre">
+      <li onclick="chk(this)"><div class="chk"></div><span>Speedtest: Upload ≥ 10 Mbps</span><span class="cat" style="background:rgba(6,182,212,.12);color:#67e8f9">เน็ต</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>เปิด OBS ตรวจ Scenes ทุก Scene</span><span class="cat" style="background:rgba(124,92,252,.12);color:var(--accent3)">OBS</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>ทดสอบเสียงไมค์ & Desktop Audio</span><span class="cat" style="background:rgba(124,92,252,.12);color:var(--accent3)">เสียง</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>ใส่ Stream Key ถูก Platform</span><span class="cat" style="background:rgba(6,182,212,.12);color:#67e8f9">เน็ต</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>ตรวจสอบ Bitrate ใน Output Settings</span><span class="cat" style="background:rgba(124,92,252,.12);color:var(--accent3)">OBS</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>Overlay / Alert พร้อมใช้งาน</span><span class="cat" style="background:rgba(245,158,11,.12);color:#fcd34d">UI</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>ตั้งหัวข้อ, หมวดหมู่, แท็กให้ถูกต้อง</span><span class="cat" style="background:rgba(34,197,94,.12);color:#86efac">ช่อง</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>กด Record เพื่อ Backup ด้วย</span><span class="cat" style="background:rgba(124,92,252,.12);color:var(--accent3)">OBS</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>เปิดไฟ / แสงพอดีสำหรับ Webcam</span><span class="cat" style="background:rgba(245,158,11,.12);color:#fcd34d">UI</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>ปิดโปรแกรมที่ไม่จำเป็น (Discord Overlay ฯลฯ)</span><span class="cat" style="background:rgba(239,68,68,.12);color:#fca5a5">ระบบ</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="sec">ระหว่างสตรีม</p>
+    <ul class="checklist" id="cl-dur">
+      <li onclick="chk(this)"><div class="chk"></div><span>ทักทาย Follower / Sub ใหม่</span><span class="cat" style="background:rgba(34,197,94,.12);color:#86efac">Engage</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>ตอบ Chat สม่ำเสมอ</span><span class="cat" style="background:rgba(34,197,94,.12);color:#86efac">Engage</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>CPU/RAM ไม่เกิน 80%</span><span class="cat" style="background:rgba(239,68,68,.12);color:#fca5a5">ระบบ</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>Dropped Frames < 0.5% ใน OBS</span><span class="cat" style="background:rgba(124,92,252,.12);color:var(--accent3)">OBS</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>บอก Schedule / แผนสตรีมหน้า</span><span class="cat" style="background:rgba(34,197,94,.12);color:#86efac">ช่อง</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>ดื่มน้ำ / พักตามเวลา</span><span class="cat" style="background:rgba(6,182,212,.12);color:#67e8f9">สุขภาพ</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="sec">หลังสตรีม</p>
+    <ul class="checklist" id="cl-post">
+      <li onclick="chk(this)"><div class="chk"></div><span>กด End Stream ยืนยันหยุดแล้ว</span><span class="cat" style="background:rgba(124,92,252,.12);color:var(--accent3)">OBS</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>บันทึก VOD / Highlight</span><span class="cat" style="background:rgba(34,197,94,.12);color:#86efac">ช่อง</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>ดูสถิติ: Peak, Watch Time, Followers</span><span class="cat" style="background:rgba(6,182,212,.12);color:#67e8f9">สถิติ</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>โพสต์โซเชียลแจ้ง VOD พร้อมดู</span><span class="cat" style="background:rgba(236,72,153,.12);color:#f9a8d4">โซเชียล</span></li>
+      <li onclick="chk(this)"><div class="chk"></div><span>จดบันทึกสิ่งที่จะปรับปรุงครั้งหน้า</span><span class="cat" style="background:rgba(245,158,11,.12);color:#fcd34d">พัฒนา</span></li>
+    </ul>
+  </div>
+
+  <button class="btn btn-ghost" onclick="resetCL()">🔄 รีเซ็ตทั้งหมด</button>
+</div>
+
+<!-- ═══ TAB 2: TIMER ═══ -->
+<div id="panel-timer" class="panel">
+  <div class="g2">
+    <div class="card">
+      <h3><div class="ic" style="background:rgba(124,92,252,.15)">⏱</div>นับเวลาสตรีม</h3>
+      <div class="timer-num" id="st-display">00:00:00</div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-success" id="st-start" onclick="startST()">▶ เริ่ม</button>
+        <button class="btn btn-ghost" id="st-pause" onclick="pauseST()" disabled>⏸ พัก</button>
+        <button class="btn btn-danger" onclick="resetST()">⏹ รีเซ็ต</button>
+      </div>
+      <div style="margin-top:1rem;font-size:12px;color:var(--text3);text-align:center" id="st-info">พร้อมเริ่ม</div>
+    </div>
+
+    <div class="card">
+      <h3><div class="ic" style="background:rgba(6,182,212,.15)">⏰</div>นับถอยหลัง</h3>
+      <div class="timer-num" id="cd-display" style="color:var(--cyan)">30:00</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:.875rem">
+        <label style="margin-bottom:0;white-space:nowrap">นาที:</label>
+        <input type="number" id="cd-min" value="30" min="1" max="999" style="width:80px;margin-bottom:0;padding:.4rem .6rem;text-align:center">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startCD()">▶ เริ่ม</button>
+        <button class="btn btn-ghost" onclick="pauseCD()" id="cd-pause-btn" disabled>⏸ พัก</button>
+        <button class="btn btn-ghost" onclick="resetCD()">↺ รีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><div class="ic" style="background:rgba(245,158,11,.15)">📍</div>บันทึก Timestamp ไฮไลต์</h3>
+    <p style="font-size:.85rem;color:var(--text2);margin-bottom:.875rem">กดเพื่อบันทึกเวลาช่วงที่น่าตัดคลิปหรือทำ Highlight</p>
+    <div style="display:flex;gap:8px;margin-bottom:.875rem;align-items:center">
+      <input type="text" id="ts-label" placeholder="คำอธิบาย (ไม่บังคับ)" style="margin-bottom:0;flex:1">
+      <button class="btn btn-amber" onclick="markTS()" style="flex-shrink:0">📍 บันทึก</button>
+    </div>
+    <div id="ts-list" style="max-height:220px;overflow-y:auto;font-size:.85rem"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="copyTS()">📋 คัดลอกทั้งหมด</button>
+      <button class="btn btn-danger" onclick="clearTS()">🗑 ล้าง</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 3: BITRATE ═══ -->
+<div id="panel-bitrate" class="panel">
+  <div class="alert">⚠️ <span>Upload ที่ใช้ได้จริงควรเป็น <strong>1.5x</strong> ของ Bitrate ที่ตั้ง เพื่อป้องกัน Dropped Frames</span></div>
+
+  <div class="g2">
+    <div class="card">
+      <h3>🎛 ตั้งค่า Video</h3>
+      <label>ความละเอียด</label>
+      <select id="br-res" onchange="calcBR()">
+        <option value="720">1280×720 (HD)</option>
+        <option value="1080" selected>1920×1080 (Full HD)</option>
+        <option value="1440">2560×1440 (2K)</option>
+        <option value="2160">3840×2160 (4K)</option>
+      </select>
+      <label>FPS</label>
+      <select id="br-fps" onchange="calcBR()">
+        <option value="30">30 FPS</option>
+        <option value="60" selected>60 FPS</option>
+      </select>
+      <label>คุณภาพ</label>
+      <select id="br-qual" onchange="calcBR()">
+        <option value="low">ต่ำ — ประหยัด Bandwidth</option>
+        <option value="mid" selected>กลาง — แนะนำ</option>
+        <option value="high">สูง — คุณภาพสูงสุด</option>
+      </select>
+      <label>Encoder</label>
+      <select id="br-enc" onchange="calcBR()">
+        <option value="x264">x264 (CPU)</option>
+        <option value="nvenc" selected>NVENC (NVIDIA GPU)</option>
+        <option value="amf">AMF (AMD GPU)</option>
+        <option value="qsv">QuickSync (Intel)</option>
+      </select>
+      <label>Upload Speed: <strong id="ul-lbl">50</strong> Mbps</label>
+      <input type="range" id="br-ul" min="5" max="500" value="50" step="1" oninput="document.getElementById('ul-lbl').textContent=this.value;calcBR()">
+    </div>
+
+    <div class="card">
+      <h3>📊 ผลการคำนวณ</h3>
+      <div class="cr"><div class="rl">Video Bitrate แนะนำ</div><div class="rn" id="br-vid">6,000 kbps</div></div>
+      <div class="cr" style="background:rgba(6,182,212,.07);border-color:rgba(6,182,212,.2)">
+        <div class="rl">Audio Bitrate แนะนำ</div><div class="rn" style="color:var(--cyan)" id="br-aud">160 kbps</div>
+      </div>
+      <div class="cr" style="background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.2)">
+        <div class="rl">Bandwidth รวมที่ใช้</div><div class="rn" style="color:var(--green)" id="br-tot">6,160 kbps</div>
+      </div>
+
+      <div id="br-warn" style="display:none" class="alert">⚠️ <span id="br-warn-txt"></span></div>
+      <div id="br-ok" style="display:none" class="alert alert-success">✅ <span>Bandwidth เพียงพอ — พร้อม Stream ได้เลย!</span></div>
+
+      <div style="margin-top:1rem">
+        <p style="font-size:11px;color:var(--text3);margin-bottom:.4rem">UPLOAD USAGE</p>
+        <div class="prog-bg" style="height:8px"><div class="prog" id="br-bar" style="width:30%"></div></div>
+        <div class="prog-lbl"><span id="br-pct">0%</span><span id="br-left">ว่างเหลือ: —</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📚 Bitrate แนะนำตาม Platform</h3>
+    <div class="g3" style="margin-top:.5rem">
+      <div style="padding:.875rem;background:var(--surface2);border-radius:var(--rs);border:1px solid rgba(124,92,252,.18)">
+        <p style="font-weight:700;margin-bottom:6px;color:var(--accent3)">🟣 Twitch</p>
+        <p style="font-size:12px;color:var(--text2)">Video: <span class="tag">6,000 kbps</span></p>
+        <p style="font-size:12px;color:var(--text2)">FPS: <span class="tag">60</span> | Res: <span class="tag">1080p</span></p>
+        <p style="font-size:12px;color:var(--text2);margin-top:4px">Keyframe: <span class="tag">2s</span></p>
+      </div>
+      <div style="padding:.875rem;background:var(--surface2);border-radius:var(--rs);border:1px solid rgba(239,68,68,.18)">
+        <p style="font-weight:700;margin-bottom:6px;color:#fca5a5">🔴 YouTube Live</p>
+        <p style="font-size:12px;color:var(--text2)">1080p60: <span class="tag">4,500–9,000</span></p>
+        <p style="font-size:12px;color:var(--text2)">4K60: <span class="tag">20,000–51,000</span></p>
+        <p style="font-size:12px;color:var(--text2);margin-top:4px">Audio: <span class="tag">128–384 kbps</span></p>
+      </div>
+      <div style="padding:.875rem;background:var(--surface2);border-radius:var(--rs);border:1px solid rgba(6,182,212,.18)">
+        <p style="font-weight:700;margin-bottom:6px;color:#67e8f9">🔵 Facebook Gaming</p>
+        <p style="font-size:12px;color:var(--text2)">Video: <span class="tag">4,000 kbps</span></p>
+        <p style="font-size:12px;color:var(--text2)">FPS: <span class="tag">60</span> | Res: <span class="tag">1080p</span></p>
+        <p style="font-size:12px;color:var(--text2);margin-top:4px">Audio: <span class="tag">128 kbps</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 4: OVERLAY ═══ -->
+<div id="panel-overlay" class="panel">
+  <div class="tip"><strong>💡 เคล็ดลับ:</strong> Scene ที่ดีควรมีอย่างน้อย 3 Scene: เกมหลัก, BRB และ Starting Soon</div>
+  <div class="g2">
+    <div class="card">
+      <h3>🎬 Scene ที่ควรมี</h3>
+      <div class="ov-item"><div class="ov-dot" style="background:var(--green)"></div><div style="flex:1"><div>🎮 Gameplay / เกมหลัก</div><div class="ov-desc">Game Capture + Webcam + Overlay</div></div><span class="cat" style="background:rgba(34,197,94,.12);color:#86efac">จำเป็น</span></div>
+      <div class="ov-item"><div class="ov-dot" style="background:var(--amber)"></div><div style="flex:1"><div>⏳ Starting Soon</div><div class="ov-desc">Countdown + ดนตรีรอ</div></div><span class="cat" style="background:rgba(245,158,11,.12);color:#fcd34d">แนะนำ</span></div>
+      <div class="ov-item"><div class="ov-dot" style="background:var(--cyan)"></div><div style="flex:1"><div>☕ BRB (Be Right Back)</div><div class="ov-desc">แจ้งพักชั่วคราว</div></div><span class="cat" style="background:rgba(6,182,212,.12);color:#67e8f9">แนะนำ</span></div>
+      <div class="ov-item"><div class="ov-dot" style="background:var(--red)"></div><div style="flex:1"><div>👋 End Screen</div><div class="ov-desc">Credits + แผน Stream หน้า</div></div><span class="cat" style="background:rgba(245,158,11,.12);color:#fcd34d">แนะนำ</span></div>
+      <div class="ov-item"><div class="ov-dot" style="background:var(--accent)"></div><div style="flex:1"><div>🎙 Just Chatting</div><div class="ov-desc">Facecam เต็ม ไม่มีเกม</div></div><span class="cat" style="background:rgba(124,92,252,.12);color:var(--accent3)">เสริม</span></div>
+    </div>
+    <div class="card">
+      <h3>🔔 Alert ที่ควรตั้ง</h3>
+      <div class="ov-item"><div class="ov-dot" style="background:#ffd700"></div><div style="flex:1"><div>⭐ New Follower</div><div class="ov-desc">เมื่อมีคนกด Follow</div></div></div>
+      <div class="ov-item"><div class="ov-dot" style="background:#c084fc"></div><div style="flex:1"><div>💜 New Subscriber</div><div class="ov-desc">Twitch / YouTube Member</div></div></div>
+      <div class="ov-item"><div class="ov-dot" style="background:#f43f5e"></div><div style="flex:1"><div>💸 Donation / Super Chat</div><div class="ov-desc">เมื่อมีโดเนต</div></div></div>
+      <div class="ov-item"><div class="ov-dot" style="background:#22d3ee"></div><div style="flex:1"><div>🔄 Raid / Host</div><div class="ov-desc">ช่องอื่น Raid เข้ามา</div></div></div>
+      <div class="ov-item"><div class="ov-dot" style="background:#a3e635"></div><div style="flex:1"><div>🎁 Gift Sub</div><div class="ov-desc">แจก Sub ให้คนอื่น</div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🎨 Overlay Elements Checklist</h3>
+    <div class="g2" style="margin-top:.5rem">
+      <div>
+        <div class="tip"><strong>Webcam Frame:</strong> กรอบ theme ช่อง แนะนำ 320×240px มุมล่างซ้าย</div>
+        <div class="tip"><strong>Chat Box:</strong> ผู้ชมเห็นว่าตอบใครอยู่ เพิ่ม Engage ได้มาก</div>
+        <div class="tip"><strong>Recent Events:</strong> แสดง Follower / Sub ล่าสุด</div>
+      </div>
+      <div>
+        <div class="tip"><strong>Goal Bar:</strong> เป้า Follower/Sub สร้าง Engagement</div>
+        <div class="tip"><strong>Social Links:</strong> Discord, Instagram, Twitter มุมหน้าจอ</div>
+        <div class="tip"><strong>Stream Info:</strong> ชื่อเกม, วันที่, ชื่อช่อง</div>
+      </div>
+    </div>
+    <div style="margin-top:.75rem">
+      <p style="font-size:12px;color:var(--text2);margin-bottom:6px">เครื่องมือแนะนำ:</p>
+      <span class="tag">Streamlabs</span>
+      <span class="tag">StreamElements</span>
+      <span class="tag">OWN3D Pro</span>
+      <span class="tag">Nerd or Die</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 5: OBS ═══ -->
+<div id="panel-obs" class="panel">
+  <div class="alert alert-info">💡 <span>OBS Studio — Free & Open Source ที่ใช้งานมากที่สุดในโลก ดาวน์โหลดที่ <strong>obsproject.com</strong></span></div>
+  <div class="g2">
+    <div class="card"><h3>🎥 Video Settings (1080p60)</h3>
+      <table class="stbl">
+        <tr><td>Base Resolution</td><td><span class="tag">1920×1080</span></td></tr>
+        <tr><td>Output Resolution</td><td><span class="tag">1920×1080</span></td></tr>
+        <tr><td>FPS</td><td><span class="tag">60</span></td></tr>
+        <tr><td>Downscale Filter</td><td><span class="tag">Lanczos</span></td></tr>
+        <tr><td>Color Format</td><td><span class="tag">NV12</span></td></tr>
+        <tr><td>Color Space</td><td><span class="tag">sRGB</span></td></tr>
+        <tr><td>Color Range</td><td><span class="tag">Limited</span></td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>⚡ Output Settings (NVENC)</h3>
+      <table class="stbl">
+        <tr><td>Output Mode</td><td><span class="tag">Advanced</span></td></tr>
+        <tr><td>Encoder</td><td><span class="tag">NVIDIA NVENC H.264</span></td></tr>
+        <tr><td>Rate Control</td><td><span class="tag">CBR</span></td></tr>
+        <tr><td>Bitrate</td><td><span class="tag">6000 kbps</span></td></tr>
+        <tr><td>Keyframe Interval</td><td><span class="tag">2s</span></td></tr>
+        <tr><td>Preset</td><td><span class="tag">Quality</span></td></tr>
+        <tr><td>Profile</td><td><span class="tag">high</span></td></tr>
+        <tr><td>Max B-frames</td><td><span class="tag">2</span></td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>🔊 Audio Settings</h3>
+      <table class="stbl">
+        <tr><td>Sample Rate</td><td><span class="tag">48 kHz</span></td></tr>
+        <tr><td>Channels</td><td><span class="tag">Stereo</span></td></tr>
+        <tr><td>Desktop Audio</td><td><span class="tag">Default</span></td></tr>
+        <tr><td>Mic/Aux Audio</td><td><span class="tag">ไมค์ของคุณ</span></td></tr>
+        <tr><td>Audio Bitrate</td><td><span class="tag">160 kbps</span></td></tr>
+      </table>
+      <div class="tip" style="margin-top:.75rem"><strong>Noise Suppression:</strong> ใช้ RNNoise หรือ NVIDIA RTX Voice ลดเสียงรบกวน</div>
+    </div>
+    <div class="card"><h3>⌨ Hotkeys แนะนำ</h3>
+      <table class="stbl">
+        <tr><td>Start/Stop Stream</td><td><span class="tag">Ctrl+Alt+S</span></td></tr>
+        <tr><td>Mute Mic</td><td><span class="tag">F1</span></td></tr>
+        <tr><td>Scene: Gameplay</td><td><span class="tag">F5</span></td></tr>
+        <tr><td>Scene: BRB</td><td><span class="tag">F6</span></td></tr>
+        <tr><td>Scene: Starting</td><td><span class="tag">F7</span></td></tr>
+        <tr><td>Start Recording</td><td><span class="tag">Ctrl+Alt+R</span></td></tr>
+        <tr><td>Studio Mode</td><td><span class="tag">Ctrl+Alt+M</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card"><h3>🛠 Tips แก้ปัญหาด่วน</h3>
+    <div class="g2" style="margin-top:.5rem">
+      <div>
+        <div class="tip"><strong>Dropped Frames สูง:</strong> ลด Bitrate ลง 500–1000 kbps ทีละขั้น</div>
+        <div class="tip"><strong>CPU Overload:</strong> เปลี่ยน x264 → NVENC/AMF ทันที</div>
+        <div class="tip"><strong>เสียงดีเลย์:</strong> ปรับ Audio Offset ใน Advanced Audio Settings</div>
+      </div>
+      <div>
+        <div class="tip"><strong>Frame สะดุด:</strong> ปิด Windows Game Mode + Xbox Game Bar</div>
+        <div class="tip"><strong>Multi-track Audio:</strong> แยก track เกม/ไมค์ ตัดต่อง่ายขึ้น</div>
+        <div class="tip"><strong>Process Priority:</strong> ตั้ง OBS เป็น "Above Normal" ใน Task Manager</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 6: COMMANDS ═══ -->
+<div id="panel-commands" class="panel">
+  <div class="alert alert-info">💬 <span>Chat Commands ช่วยให้ผู้ชมมี Engagement และลด Spam ได้มาก แนะนำให้ใช้ <strong>Nightbot</strong> หรือ <strong>StreamElements Bot</strong></span></div>
+
+  <div class="g2">
+    <div class="card">
+      <h3>📌 Commands พื้นฐาน</h3>
+      <div class="cmd-item"><div class="cmd-name">!discord</div><div style="flex:1"><div>ลิงก์ Discord Server</div><div class="ov-desc">เชิญ Join คอมมูนิตี้</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!game</div><div style="flex:1"><div>บอกชื่อเกมที่เล่นอยู่</div><div class="ov-desc">$(twitch $(channel) "Playing $(game)")</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!uptime</div><div style="flex:1"><div>บอกว่า Live มานานเท่าไหร่</div><div class="ov-desc">$(twitch $(channel) "$(uptime)")</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!social</div><div style="flex:1"><div>ลิงก์ Social ทั้งหมด</div><div class="ov-desc">Instagram / YouTube / TikTok</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!schedule</div><div style="flex:1"><div>ตาราง Stream ประจำสัปดาห์</div><div class="ov-desc">บอกวัน/เวลาที่ Stream ประจำ</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!lurk</div><div style="flex:1"><div>แจ้ง Lurk (ดูเงียบๆ)</div><div class="ov-desc">$(user) กำลัง Lurk อยู่นะ!</div></div></div>
+    </div>
+
+    <div class="card">
+      <h3>🎮 Commands สนุก / Engage</h3>
+      <div class="cmd-item"><div class="cmd-name">!hype</div><div style="flex:1"><div>ส่งข้อความ Hype Chat</div><div class="ov-desc">สร้าง Engagement ตอน Highlight</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!clip</div><div style="flex:1"><div>สร้าง Clip ของช่วงนี้</div><div class="ov-desc">สำหรับ Twitch</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!followage</div><div style="flex:1"><div>Follow ช่องนี้มานานเท่าไหร่</div><div class="ov-desc">$(user) followed $(channel) $(followage) ago</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!so</div><div style="flex:1"><div>Shoutout ช่องอื่น</div><div class="ov-desc">ไปดู $(1) ด้วยน้า!</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!rank</div><div style="flex:1"><div>บอก Rank ปัจจุบัน</div><div class="ov-desc">ปรับเองตาม Rank ที่เล่น</div></div></div>
+      <div class="cmd-item"><div class="cmd-name">!points</div><div style="flex:1"><div>เช็คแต้มสะสม</div><div class="ov-desc">ระบบ Loyalty Points ของ Bot</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>✏ สร้าง Command ของตัวเอง</h3>
+    <div class="g2">
+      <div>
+        <label>ชื่อ Command (เช่น !hello)</label>
+        <input type="text" id="cmd-name" placeholder="!mycommand">
+        <label>ข้อความตอบกลับ</label>
+        <textarea id="cmd-resp" placeholder="สวัสดีทุกคน! ยินดีต้อนรับสู่ช่อง..."></textarea>
+      </div>
+      <div>
+        <p style="font-size:12px;color:var(--text2);margin-bottom:.5rem">Variables ที่ใช้ได้ (Nightbot):</p>
+        <div style="font-size:12px;line-height:2">
+          <span class="tag">$(user)</span> ชื่อคนที่พิมพ์<br>
+          <span class="tag">$(channel)</span> ชื่อช่องของคุณ<br>
+          <span class="tag">$(game)</span> เกมที่กำลังเล่น<br>
+          <span class="tag">$(1) $(2)</span> Arguments เพิ่มเติม<br>
+          <span class="tag">$(count)</span> จำนวนครั้งที่ใช้ Command<br>
+          <span class="tag">$(random 1 100)</span> สุ่มตัวเลข
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="previewCmd()">👁 Preview</button>
+      <button class="btn btn-ghost" onclick="copyCmd()">📋 คัดลอก</button>
+    </div>
+    <div id="cmd-preview" style="display:none;margin-top:.875rem;padding:.75rem 1rem;background:var(--surface3);border-radius:var(--rs);border:1px solid var(--border2);font-size:.875rem"></div>
+  </div>
+</div>
+
+<!-- ═══ TAB 7: MIC CHECK ═══ -->
+<div id="panel-mic" class="panel">
+  <div class="alert">⚠️ <span>เบราว์เซอร์จะขอ Permission ใช้ไมค์ — ข้อมูลเสียงไม่ได้ถูกบันทึกหรือส่งออกไปไหน ใช้ตรวจสอบระดับเสียงเท่านั้น</span></div>
+
+  <div class="g2">
+    <div class="card">
+      <h3>🎙 Real-time Mic Level</h3>
+      <div style="margin-bottom:1rem">
+        <p style="font-size:.85rem;color:var(--text2);margin-bottom:.75rem">ตรวจสอบระดับเสียงก่อน Stream จริง</p>
+        <div class="mic-bar-wrap" style="height:32px">
+          <div class="mic-bar" id="mic-bar"></div>
+          <div class="mic-label" id="mic-label">กด "เริ่มตรวจ" ก่อน</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px">
+          <span>เงียบ</span><span>เสียงดัง</span>
+        </div>
+      </div>
+
+      <div class="g2" style="margin-bottom:1rem;gap:.5rem">
+        <div class="stat"><div class="stat-lbl">Peak</div><div class="stat-val" id="mic-peak" style="font-size:1.4rem;color:var(--amber)">—</div></div>
+        <div class="stat"><div class="stat-lbl">เฉลี่ย</div><div class="stat-val" id="mic-avg" style="font-size:1.4rem">—</div></div>
+      </div>
+
+      <div id="mic-status" class="alert alert-info" style="margin-bottom:.875rem">💡 ระดับเสียงพูดปกติควรอยู่ที่ 40–70%</div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="mic-start-btn" onclick="startMic()">🎙 เริ่มตรวจ</button>
+        <button class="btn btn-danger" id="mic-stop-btn" onclick="stopMic()" disabled>⏹ หยุด</button>
+        <button class="btn btn-ghost" onclick="resetMicPeak()">↺ รีเซ็ต Peak</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📋 คำแนะนำระดับเสียง</h3>
+      <div class="ov-item"><div class="ov-dot" style="background:var(--red)"></div><div style="flex:1"><div style="font-weight:600">เสียงดังเกินไป (&gt; 85%)</div><div class="ov-desc">อาจทำให้เสียง Clip หรือ Distort — ให้ถอยไมค์ออกหรือลด Gain</div></div></div>
+      <div class="ov-item"><div class="ov-dot" style="background:var(--green)"></div><div style="flex:1"><div style="font-weight:600">ระดับดี (40–75%)</div><div class="ov-desc">เสียงชัด ผู้ชมได้ยินสบาย ไม่ต้องปรับ</div></div></div>
+      <div class="ov-item"><div class="ov-dot" style="background:var(--amber)"></div><div style="flex:1"><div style="font-weight:600">เสียงเบาไป (&lt; 30%)</div><div class="ov-desc">เพิ่ม Gain ในไมค์หรือ OBS Audio Mixer</div></div></div>
+      <div class="ov-item"><div class="ov-dot" style="background:var(--cyan)"></div><div style="flex:1"><div style="font-weight:600">เสียง Background Noise</div><div class="ov-desc">ใช้ Noise Suppression: RNNoise หรือ NVIDIA RTX Voice</div></div></div>
+
+      <div style="margin-top:1rem">
+        <div class="tip"><strong>ระยะไมค์:</strong> ห่างจากปาก 15–20 cm เป็นระยะที่ดีที่สุด</div>
+        <div class="tip"><strong>Pop Filter:</strong> ช่วยลดเสียง "ป" "บ" ที่ฟังดูแรง</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 8: INCOME ═══ -->
+<div id="panel-income" class="panel">
+  <div class="g2">
+    <div class="card">
+      <h3>💰 คำนวณรายได้โดยประมาณ</h3>
+      <label>จำนวน Subscriber / Member (ต่อเดือน)</label>
+      <input type="number" id="inc-sub" value="50" min="0" oninput="calcIncome()">
+      <label>ราคา Sub เฉลี่ย (บาท)</label>
+      <input type="number" id="inc-subprice" value="149" min="0" oninput="calcIncome()">
+      <label>รายได้โดนเนต (บาท/เดือน)</label>
+      <input type="number" id="inc-donate" value="2000" min="0" oninput="calcIncome()">
+      <label>ผู้ชมเฉลี่ยต่อ Stream</label>
+      <input type="number" id="inc-viewers" value="100" min="0" oninput="calcIncome()">
+      <label>จำนวนชั่วโมง Stream ต่อเดือน</label>
+      <input type="number" id="inc-hours" value="40" min="0" oninput="calcIncome()">
+    </div>
+
+    <div class="card">
+      <h3>📊 ผลประมาณการ</h3>
+      <div class="income-box">
+        <div class="lbl">รายได้รวมโดยประมาณ / เดือน</div>
+        <div class="big" id="inc-total">฿0</div>
+      </div>
+      <div style="height:.875rem"></div>
+      <div class="g2" style="gap:.5rem">
+        <div class="stat"><div class="stat-lbl">จาก Sub</div><div class="stat-val" id="inc-sub-rev" style="font-size:1.2rem;color:var(--accent3)">฿0</div></div>
+        <div class="stat"><div class="stat-lbl">จากโดเนต</div><div class="stat-val" id="inc-don-rev" style="font-size:1.2rem;color:var(--pink)">฿0</div></div>
+        <div class="stat"><div class="stat-lbl">ต่อชั่วโมง (ประมาณ)</div><div class="stat-val" id="inc-per-hr" style="font-size:1.2rem;color:var(--cyan)">฿0</div></div>
+        <div class="stat"><div class="stat-lbl">Ad Revenue (ประมาณ)</div><div class="stat-val" id="inc-ad-rev" style="font-size:1.2rem;color:var(--amber)">฿0</div></div>
+      </div>
+      <div id="inc-note" style="margin-top:1rem;font-size:12px;color:var(--text3)"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📈 ขีดจำกัดรายได้ตาม Platform</h3>
+    <div class="g3">
+      <div style="padding:.875rem;background:var(--surface2);border-radius:var(--rs);border:1px solid rgba(124,92,252,.18)">
+        <p style="font-weight:700;color:var(--accent3);margin-bottom:6px">🟣 Twitch Affiliate</p>
+        <p style="font-size:12px;color:var(--text2)">• Sub: 50% ของราคา</p>
+        <p style="font-size:12px;color:var(--text2)">• Bits: $0.01 / Bit</p>
+        <p style="font-size:12px;color:var(--text2)">• Ad Revenue: ได้เมื่อเปิด Ads</p>
+        <p style="font-size:12px;color:var(--text3);margin-top:4px">เกณฑ์: 50 Followers, Avg 3 viewers</p>
+      </div>
+      <div style="padding:.875rem;background:var(--surface2);border-radius:var(--rs);border:1px solid rgba(239,68,68,.18)">
+        <p style="font-weight:700;color:#fca5a5;margin-bottom:6px">🔴 YouTube</p>
+        <p style="font-size:12px;color:var(--text2)">• Super Chat / Sticker</p>
+        <p style="font-size:12px;color:var(--text2)">• Membership: ~70%</p>
+        <p style="font-size:12px;color:var(--text2)">• Ad: $1–3 / 1000 views</p>
+        <p style="font-size:12px;color:var(--text3);margin-top:4px">เกณฑ์: 500 Subs, 3,000 hrs watch</p>
+      </div>
+      <div style="padding:.875rem;background:var(--surface2);border-radius:var(--rs);border:1px solid rgba(6,182,212,.18)">
+        <p style="font-weight:700;color:#67e8f9;margin-bottom:6px">🔵 Facebook</p>
+        <p style="font-size:12px;color:var(--text2)">• Stars: $0.01 / Star</p>
+        <p style="font-size:12px;color:var(--text2)">• Fan Subscription</p>
+        <p style="font-size:12px;color:var(--text2)">• In-Stream Ads</p>
+        <p style="font-size:12px;color:var(--text3);margin-top:4px">เกณฑ์: 10,000 Followers</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 9: TITLE GENERATOR ═══ -->
+<div id="panel-title" class="panel">
+  <div class="tip"><strong>💡 หัวข้อที่ดี</strong>ควรบอกเกม/เนื้อหา + ความน่าสนใจ + อารมณ์ความรู้สึก ใน 60 ตัวอักษร</div>
+
+  <div class="card">
+    <h3>✨ สร้างชื่อ Stream</h3>
+    <div class="g2">
+      <div>
+        <label>ชื่อเกม / เนื้อหา</label>
+        <input type="text" id="tg-game" placeholder="เช่น Valorant, Minecraft, Just Chatting">
+        <label>Mood / สไตล์</label>
+        <select id="tg-mood">
+          <option value="fun">สนุก / ฮา</option>
+          <option value="hype">Hype / ดุดัน</option>
+          <option value="chill">Chill / ผ่อนคลาย</option>
+          <option value="grind">Grind / ตั้งใจ</option>
+          <option value="collab">Collab / มีเพื่อน</option>
+          <option value="challenge">Challenge / ท้าทาย</option>
+        </select>
+        <label>Rank / Level (ไม่บังคับ)</label>
+        <input type="text" id="tg-rank" placeholder="เช่น Diamond, ชั้น 1000, ใหม่มือใหม่">
+      </div>
+      <div>
+        <label>Platform</label>
+        <select id="tg-platform">
+          <option value="twitch">Twitch</option>
+          <option value="youtube">YouTube</option>
+          <option value="facebook">Facebook Gaming</option>
+        </select>
+        <label>ภาษา</label>
+        <select id="tg-lang">
+          <option value="th">ภาษาไทย</option>
+          <option value="en">English</option>
+          <option value="mix">Thainglish (ผสม)</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="genTitles()">✨ สร้างชื่อ</button>
+      <button class="btn btn-ghost" onclick="clearTitles()">🗑 ล้าง</button>
+    </div>
+  </div>
+
+  <div id="tg-results" style="display:none" class="card">
+    <h3>💡 ตัวเลือกชื่อ Stream — คลิกเพื่อคัดลอก</h3>
+    <div id="tg-list"></div>
+    <p style="font-size:12px;color:var(--text3);margin-top:.75rem">* คลิกที่ชื่อไหนก็ได้เพื่อคัดลอก</p>
+  </div>
+</div>
+
+<!-- ═══ TAB 10: SCHEDULE ═══ -->
+<div id="panel-schedule" class="panel">
+  <div class="card">
+    <h3>📅 ตารางสตรีมประจำสัปดาห์</h3>
+    <div id="sch-grid"></div>
+    <div class="btn-row" style="margin-top:.875rem">
+      <button class="btn btn-primary" onclick="saveSch()">💾 บันทึก</button>
+      <button class="btn btn-ghost" onclick="clearSch()">🗑 ล้าง</button>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <h3>🎯 เป้าหมายช่อง</h3>
+      <label>เป้า Follower/Sub</label>
+      <input type="number" id="gl-goal" placeholder="เช่น 1000" oninput="updateGoal()">
+      <label>ปัจจุบัน</label>
+      <input type="number" id="gl-curr" placeholder="เช่น 250" oninput="updateGoal()">
+      <label>ครั้ง Stream / เดือน</label>
+      <input type="number" id="gl-month" placeholder="เช่น 12" oninput="updateGoal()">
+      <div id="gl-result" style="display:none;margin-top:.25rem;padding:.875rem;background:var(--surface2);border-radius:var(--rs);border:1px solid var(--border2)"></div>
+    </div>
+
+    <div class="card">
+      <h3>💡 Tips สร้าง Schedule ที่ดี</h3>
+      <div class="tip"><strong>สม่ำเสมอ:</strong> Stream ตรงเวลาทุกวัน ผู้ชมจะจำและกลับมา</div>
+      <div class="tip"><strong>Golden Hours (ไทย):</strong> 19:00–23:00 น. มีผู้ชมสูงสุด</div>
+      <div class="tip"><strong>ระยะเวลา:</strong> อย่างน้อย 2–3 ชั่วโมง / ครั้ง</div>
+      <div class="tip"><strong>Announce:</strong> โพสต์ Social ล่วงหน้า 1–2 ชั่วโมง</div>
+      <div class="tip"><strong>อย่า Burnout:</strong> ไม่ต้อง Stream ทุกวัน พักบ้าง</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.content -->
+
+<script>
+// ─── TABS ───
+function showTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── CHECKLIST ───
+function chk(li){li.classList.toggle('done');updateCK()}
+function updateCK(){
+  const all=document.querySelectorAll('.checklist li');
+  const done=document.querySelectorAll('.checklist li.done');
+  const t=all.length,d=done.length,pct=t?Math.round(d/t*100):0;
+  document.getElementById('ck-done').textContent=d;
+  document.getElementById('ck-left').textContent=t-d;
+  document.getElementById('ck-pct').textContent=pct+'%';
+  document.getElementById('ck-bar').style.width=pct+'%';
+  const s=document.getElementById('ck-status'),m=document.getElementById('ck-msg');
+  if(pct===100){s.textContent='🟢 พร้อม!';m.textContent='พร้อม Stream ได้เลย'}
+  else if(pct>=60){s.textContent='🟡 เกือบพร้อม';m.textContent='เหลืออีกนิดเดียว'}
+  else{s.textContent='🔴 ยังไม่พร้อม';m.textContent='ทำรายการให้ครบก่อน'}
+}
+function resetCL(){document.querySelectorAll('.checklist li').forEach(l=>l.classList.remove('done'));updateCK()}
+updateCK();
+
+// ─── STREAM TIMER ───
+let stSec=0,stIv=null,stRun=false;
+const fmtT=s=>`${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function startST(){
+  if(stRun)return;stRun=true;
+  document.getElementById('st-start').disabled=true;
+  document.getElementById('st-pause').disabled=false;
+  stIv=setInterval(()=>{stSec++;document.getElementById('st-display').textContent=fmtT(stSec);
+    document.getElementById('st-info').textContent=`เริ่ม Stream มา ${Math.floor(stSec/3600)} ชม. ${Math.floor(stSec%3600/60)} นาที`;
+  },1000);
+}
+function pauseST(){
+  if(!stRun)return;stRun=false;clearInterval(stIv);
+  document.getElementById('st-start').disabled=false;
+  document.getElementById('st-pause').disabled=true;
+}
+function resetST(){pauseST();stSec=0;document.getElementById('st-display').textContent='00:00:00';document.getElementById('st-info').textContent='พร้อมเริ่ม'}
+
+// ─── COUNTDOWN ───
+let cdSec=1800,cdIv=null,cdRun=false;
+function startCD(){
+  clearInterval(cdIv);
+  cdSec=parseInt(document.getElementById('cd-min').value||30)*60;
+  cdRun=true;
+  document.getElementById('cd-pause-btn').disabled=false;
+  cdIv=setInterval(()=>{
+    if(cdSec<=0){clearInterval(cdIv);cdRun=false;document.getElementById('cd-display').textContent='⏰ หมดเวลา!';return}
+    cdSec--;updCD();
+  },1000);
+}
+function pauseCD(){
+  if(!cdRun)return;cdRun=false;clearInterval(cdIv);
+  document.getElementById('cd-pause-btn').disabled=true;
+}
+function resetCD(){clearInterval(cdIv);cdRun=false;
+  cdSec=parseInt(document.getElementById('cd-min').value||30)*60;
+  document.getElementById('cd-pause-btn').disabled=true;updCD();}
+function updCD(){
+  const m=String(Math.floor(cdSec/60)).padStart(2,'0'),s=String(cdSec%60).padStart(2,'0');
+  const el=document.getElementById('cd-display');
+  el.textContent=m+':'+s;
+  el.className='timer-num'+(cdSec<=60?' danger':'');
+  el.style.color=cdSec<=60?'var(--red)':'var(--cyan)';
+}
+
+// ─── TIMESTAMPS ───
+const tsArr=[];
+function markTS(){
+  const label=document.getElementById('ts-label').value.trim()||`ไฮไลต์ #${tsArr.length+1}`;
+  tsArr.push({t:fmtT(stSec),label});
+  document.getElementById('ts-label').value='';
+  renderTS();
+}
+function renderTS(){
+  const el=document.getElementById('ts-list');
+  if(!tsArr.length){el.innerHTML='<span style="color:var(--text3);font-size:.85rem">ยังไม่มี Timestamp</span>';return}
+  el.innerHTML=tsArr.map((ts,i)=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border)">
+      <span><span style="font-family:monospace;color:var(--cyan)">[${ts.t}]</span> ${ts.label}</span>
+      <button onclick="tsArr.splice(${i},1);renderTS()" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:13px">✕</button>
+    </div>`).join('');
+}
+function copyTS(){
+  const txt=tsArr.map(ts=>`[${ts.t}] ${ts.label}`).join('\n');
+  navigator.clipboard.writeText(txt).then(()=>alert('คัดลอก Timestamps แล้ว!'));
+}
+function clearTS(){tsArr.length=0;renderTS()}
+
+// ─── BITRATE ───
+function calcBR(){
+  const res=+document.getElementById('br-res').value;
+  const fps=+document.getElementById('br-fps').value;
+  const q=document.getElementById('br-qual').value;
+  const enc=document.getElementById('br-enc').value;
+  const ul=+document.getElementById('br-ul').value*1000;
+  let base={720:3000,1080:6000,1440:12000,2160:40000}[res]||6000;
+  if(fps===60)base*=1.25;
+  if(q==='low')base*=0.7;else if(q==='high')base*=1.35;
+  if(enc!=='x264')base*=0.85;
+  base=Math.round(base/100)*100;
+  const aud=fps===60?160:128,tot=base+aud;
+  const pct=Math.min(100,Math.round(tot/ul*100));
+  const left=Math.round((ul-tot)/1000*10)/10;
+  document.getElementById('br-vid').textContent=base.toLocaleString()+' kbps';
+  document.getElementById('br-aud').textContent=aud+' kbps';
+  document.getElementById('br-tot').textContent=tot.toLocaleString()+' kbps';
+  document.getElementById('br-bar').style.width=pct+'%';
+  document.getElementById('br-pct').textContent=pct+'% ของ Upload';
+  document.getElementById('br-left').textContent='ว่างเหลือ: '+left+' Mbps';
+  const warn=document.getElementById('br-warn'),ok=document.getElementById('br-ok');
+  if(tot>ul*0.8){
+    warn.style.display='flex';ok.style.display='none';
+    document.getElementById('br-warn-txt').textContent=`ใช้ ${pct}% ของ Upload — แนะนำให้ลด Bitrate ลง`;
+    document.getElementById('br-bar').style.background='linear-gradient(90deg,var(--amber),var(--red))';
+  }else{
+    warn.style.display='none';ok.style.display='flex';
+    document.getElementById('br-bar').style.background='linear-gradient(90deg,var(--accent),var(--cyan))';
+  }
+}
+calcBR();
+
+// ─── COMMANDS ───
+function previewCmd(){
+  const name=document.getElementById('cmd-name').value||'!mycommand';
+  const resp=document.getElementById('cmd-resp').value||'(ยังไม่ได้ใส่ข้อความ)';
+  const el=document.getElementById('cmd-preview');
+  el.style.display='block';
+  el.innerHTML=`<span style="color:var(--cyan);font-weight:700">${name}</span><br><span style="color:var(--text2)">${resp}</span>`;
+}
+function copyCmd(){
+  const name=document.getElementById('cmd-name').value;
+  const resp=document.getElementById('cmd-resp').value;
+  navigator.clipboard.writeText(`${name}: ${resp}`).then(()=>alert('คัดลอก Command แล้ว!'));
+}
+
+// ─── MIC ───
+let micStream=null,micAnalyser=null,micAF=null,micPeakVal=0,micSumVal=0,micCount=0;
+async function startMic(){
+  try{
+    micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const src=ctx.createMediaStreamSource(micStream);
+    micAnalyser=ctx.createAnalyser();micAnalyser.fftSize=512;
+    src.connect(micAnalyser);
+    document.getElementById('mic-start-btn').disabled=true;
+    document.getElementById('mic-stop-btn').disabled=false;
+    animMic();
+  }catch(e){
+    document.getElementById('mic-status').innerHTML='❌ ไม่สามารถเข้าถึงไมค์ได้ — ตรวจสอบ Permission ในเบราว์เซอร์';
+    document.getElementById('mic-status').className='alert';
+  }
+}
+function animMic(){
+  const data=new Uint8Array(micAnalyser.frequencyBinCount);
+  micAnalyser.getByteFrequencyData(data);
+  const avg=data.reduce((a,b)=>a+b,0)/data.length;
+  const pct=Math.min(100,Math.round(avg*100/128));
+  document.getElementById('mic-bar').style.width=pct+'%';
+  document.getElementById('mic-bar').style.backgroundPosition=(100-pct)+'% 0';
+  if(pct>micPeakVal){micPeakVal=pct;document.getElementById('mic-peak').textContent=micPeakVal+'%';}
+  micSumVal+=pct;micCount++;
+  document.getElementById('mic-avg').textContent=Math.round(micSumVal/micCount)+'%';
+  const lbl=document.getElementById('mic-label');
+  const st=document.getElementById('mic-status');
+  if(pct>85){lbl.textContent='🔴 เสียงดังเกินไป';st.innerHTML='🔴 เสียงดังเกิน — ถอยไมค์ออกหรือลด Gain';st.className='alert';}
+  else if(pct>40){lbl.textContent='🟢 ระดับดี ('+pct+'%)';st.innerHTML='✅ ระดับเสียงดี — พร้อม Stream';st.className='alert alert-success';}
+  else if(pct>5){lbl.textContent='🟡 เสียงเบาไป ('+pct+'%)';st.innerHTML='⚠️ เสียงเบาไป — เพิ่ม Gain ในไมค์หรือ OBS';st.className='alert';}
+  else{lbl.textContent='⬜ เงียบ ('+pct+'%)';st.innerHTML='💡 ยังไม่ได้พูด — ลอง Talk ดู';st.className='alert alert-info';}
+  micAF=requestAnimationFrame(animMic);
+}
+function stopMic(){
+  cancelAnimationFrame(micAF);
+  if(micStream)micStream.getTracks().forEach(t=>t.stop());
+  document.getElementById('mic-start-btn').disabled=false;
+  document.getElementById('mic-stop-btn').disabled=true;
+  document.getElementById('mic-bar').style.width='0%';
+  document.getElementById('mic-label').textContent='หยุดแล้ว';
+}
+function resetMicPeak(){micPeakVal=0;micSumVal=0;micCount=0;document.getElementById('mic-peak').textContent='—';document.getElementById('mic-avg').textContent='—'}
+
+// ─── INCOME ───
+function calcIncome(){
+  const sub=+document.getElementById('inc-sub').value||0;
+  const subp=+document.getElementById('inc-subprice').value||149;
+  const don=+document.getElementById('inc-donate').value||0;
+  const views=+document.getElementById('inc-viewers').value||0;
+  const hrs=+document.getElementById('inc-hours').value||0;
+  const subRev=Math.round(sub*subp*0.5);
+  const adRev=Math.round(views*hrs*0.3);
+  const total=subRev+don+adRev;
+  const perHr=hrs>0?Math.round(total/hrs):0;
+  document.getElementById('inc-sub-rev').textContent='฿'+subRev.toLocaleString();
+  document.getElementById('inc-don-rev').textContent='฿'+don.toLocaleString();
+  document.getElementById('inc-ad-rev').textContent='฿'+adRev.toLocaleString();
+  document.getElementById('inc-total').textContent='฿'+total.toLocaleString();
+  document.getElementById('inc-per-hr').textContent='฿'+perHr.toLocaleString();
+  document.getElementById('inc-note').textContent='* ตัวเลข Ad Revenue ประมาณการคร่าวๆ เท่านั้น ขึ้นอยู่กับ CPM ของแต่ละช่วง';
+}
+calcIncome();
+
+// ─── TITLE GENERATOR ───
+const titleTemplates={
+  fun:{th:['🎮 {g} กับเพื่อนพล็อตสนุก!','ฮา 😂 เล่น {g} จน {r} ไม่รู้จะทำอะไร','วันนี้ {g} โหมด "อย่าหัวเราะ" 🤣','เล่น {g} แบบ Full Comedy {r}'],en:['{g} but make it funny 😂','Goofing around in {g} {r}','{g} comedy hours 🎭'],mix:['วันนี้ {g} มา chill กัน 😎','{g} {r} สุดฮา!','เล่น {g} แบบ no pressure 🙌']},
+  hype:{th:['🔥 {g} {r} ไม่มีใครหยุดได้!','แรงกว่าเดิม! {g} {r} คืนนี้ 💪','วอร์มมาแล้ว! {g} {r} ใครสู้บ้าง?!','🚀 {g} อย่างจริงจัง {r}'],en:['{g} {r} — NO MERCY 🔥','GRINDING {g} to {r} 💪','Going OFF in {g} tonight! ⚡'],mix:['🔥 {g} hard grind วันนี้!','{g} {r} ใครกล้า challenge?']},
+  chill:{th:['☕ {g} chill ๆ คุยกันเล่น','วันสบาย ๆ กับ {g} 🌙','ผ่อนคลายกับ {g} ยามค่ำ 🎶','lofi + {g} = perfect evening ✨'],en:['just vibing with {g} 🌙','{g} chill session ☕','lowkey {g} grind tonight 🎵'],mix:['{g} chill mode วันนี้ 🌙','☕ {g} ผ่อนคลายก่อนนอน']},
+  grind:{th:['💎 Grind {g} เต็มสตรีม ไม่หยุด','ขอ {r} ใน {g} ให้ได้คืนนี้!','🎯 เป้าหมาย: {r} ใน {g}','ฝึก {g} จริงจัง {r} คืนนี้!'],en:['CLIMBING to {r} in {g} 📈','grinding {g} — no breaks!','path to {r} | {g} session'],mix:['Grind {g} ต่อให้ถึง {r}!','💪 {g} ต้องได้ {r} คืนนี้']},
+  collab:{th:['👥 {g} กับเพื่อนคืนนี้!','Collab สนุก ๆ กับ {g} 🤝','ปาร์ตี้ {g} หลายคน 🎉','ขนทีมมาเล่น {g} 🕹️'],en:['{g} with the squad tonight! 🎮','collab stream — {g} chaos!'],mix:['Collab {g} กับเพื่อนสุดฮา! 🤣']},
+  challenge:{th:['⚡ {g} Challenge: {r} ภายในคืนนี้','ลองดี {g} โหมด Hard 😤','No-death challenge ใน {g}! 💀','ท้าตัวเองใน {g} {r} 🎯'],en:['{g} {r} challenge — can I do it?','hardest {g} settings tonight!'],mix:['{g} challenge โหมด max difficulty!']}
+};
+function genTitles(){
+  const game=document.getElementById('tg-game').value.trim()||'เกม';
+  const rank=document.getElementById('tg-rank').value.trim()||'';
+  const mood=document.getElementById('tg-mood').value;
+  const lang=document.getElementById('tg-lang').value;
+  const key=lang==='mix'?'mix':lang==='en'?'en':'th';
+  const temps=(titleTemplates[mood]||titleTemplates.fun)[key]||(titleTemplates[mood]||titleTemplates.fun)['th'];
+  const titles=temps.map(t=>t.replace(/\{g\}/g,game).replace(/\{r\}/g,rank||'ยอดฝีมือ'));
+  const el=document.getElementById('tg-results');
+  el.style.display='block';
+  document.getElementById('tg-list').innerHTML=titles.map(t=>`
+    <div class="title-result" onclick="copyTitle(this,'${t.replace(/'/g,"\\'")}')">
+      ${t}
+      <span class="copy-hint">${t.length} ตัวอักษร | คลิกคัดลอก</span>
+    </div>`).join('');
+}
+function copyTitle(el,txt){
+  navigator.clipboard.writeText(txt).then(()=>{el.classList.add('title-copied');setTimeout(()=>el.classList.remove('title-copied'),1500)});
+}
+function clearTitles(){document.getElementById('tg-results').style.display='none';document.getElementById('tg-list').innerHTML=''}
+
+// ─── SCHEDULE ───
+const DAYS=['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์','อาทิตย์'];
+function buildSch(){
+  const el=document.getElementById('sch-grid');
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('sk_sch'))}catch(e){}
+  el.innerHTML=`<div style="display:grid;grid-template-columns:70px 1fr 1fr 110px;gap:6px;padding:.4rem 0;margin-bottom:4px;font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.06em;text-transform:uppercase">
+    <span></span><span>เวลา</span><span>เกม/เนื้อหา</span><span>ระยะเวลา</span></div>`+
+  DAYS.map((d,i)=>{const s=saved?saved[i]:null;return`
+    <div style="display:grid;grid-template-columns:70px 1fr 1fr 110px;gap:6px;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:.85rem;font-weight:600">${d}</div>
+      <input type="text" placeholder="เช่น 20:00" id="st-${i}" value="${s?.time||''}" style="margin-bottom:0;padding:.4rem .7rem;font-size:12px">
+      <input type="text" placeholder="เกม/เนื้อหา" id="sg-${i}" value="${s?.game||''}" style="margin-bottom:0;padding:.4rem .7rem;font-size:12px">
+      <select id="sd-${i}" style="margin-bottom:0;padding:.4rem .6rem;font-size:12px">
+        <option value="">ไม่ Stream</option>
+        <option value="1" ${s?.dur==='1'?'selected':''}>1 ชม.</option>
+        <option value="2" ${s?.dur==='2'?'selected':''}>2 ชม.</option>
+        <option value="3" ${s?.dur==='3'?'selected':''}>3 ชม.</option>
+        <option value="4" ${s?.dur==='4'?'selected':''}>4 ชม.</option>
+        <option value="5+" ${s?.dur==='5+'?'selected':''}>5+ ชม.</option>
+      </select>
+    </div>`}).join('');
+}
+function saveSch(){
+  const d=DAYS.map((_,i)=>({time:document.getElementById('st-'+i).value,game:document.getElementById('sg-'+i).value,dur:document.getElementById('sd-'+i).value}));
+  try{localStorage.setItem('sk_sch',JSON.stringify(d))}catch(e){}
+  const cnt=d.filter(x=>x.dur).length;
+  alert(`✅ บันทึกแล้ว! Stream ${cnt} วัน/สัปดาห์ (${d.filter(x=>x.dur).reduce((a,b)=>a+parseFloat(b.dur)||0,0)} ชม./สัปดาห์)`);
+}
+function clearSch(){try{localStorage.removeItem('sk_sch')}catch(e){}buildSch()}
+buildSch();
+
+function updateGoal(){
+  const goal=parseInt(document.getElementById('gl-goal').value);
+  const curr=parseInt(document.getElementById('gl-curr').value);
+  const mon=parseInt(document.getElementById('gl-month').value);
+  const el=document.getElementById('gl-result');
+  if(!goal||!curr){el.style.display='none';return}
+  const need=goal-curr,pct=Math.min(100,Math.round(curr/goal*100));
+  el.style.display='block';
+  el.innerHTML=`<div style="font-size:.875rem;margin-bottom:8px">เหลืออีก <strong style="color:var(--accent3)">${need.toLocaleString()}</strong> จะถึงเป้า ${goal.toLocaleString()}</div>
+    <div class="prog-bg"><div class="prog" style="width:${pct}%"></div></div>
+    <div class="prog-lbl"><span>${pct}%</span><span>${curr.toLocaleString()} / ${goal.toLocaleString()}</span></div>
+    ${mon?`<div style="margin-top:8px;font-size:12px;color:var(--text2)">ต้องได้ <strong style="color:var(--green)">${Math.ceil(need/Math.max(1,mon))} คน/ครั้ง</strong> ถ้า Stream ${mon} ครั้ง/เดือน</div>`:''}`;
+}
+</script>
+</body>
+</html>
